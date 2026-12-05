@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Get Verified · Zauld</title>
+<meta name="theme-color" content="#2f86e0">
+<link rel="icon" type="image/png" href="https://pluscore.github.io/Zauld/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c2033;--ink2:#5d6380;--line:#e6dfd1;--bg:#f6f2ea;--blue:#2f86e0;--blue-d:#1f66b3;--teal:#17b3a3;--coral:#ff6b3d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;font-weight:700;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
+button,input{font:inherit}
+.hidden{display:none!important}
+main{max-width:620px;margin:0 auto;padding:24px 18px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+header .logo{width:44px;height:44px;border-radius:12px}
+header h1{font-family:'Lilita One',sans-serif;font-weight:400;font-size:28px;margin:0;line-height:1.1}
+header small{display:block;color:var(--ink2);font-size:14px}
+.tick{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-weight:900;font-size:16px;vertical-align:middle}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:22px 20px;margin-bottom:18px}
+h2{font-family:'Lilita One',sans-serif;font-weight:400;font-size:26px;margin:0 0 6px;line-height:1.2}
+p{margin:6px 0}
+.muted{color:var(--ink2)} .small{font-size:14px}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps i{flex:1;height:7px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:14px;border:3px solid var(--ink);background:var(--blue);color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--ink);cursor:pointer;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)} .btn.red{background:#e5484d} .btn.green{background:#1f8a4c} .btn.teal{background:var(--teal)}
+.btn.block{width:100%}
+.btn.small{min-height:38px;padding:6px 14px;font-size:15px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:3px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;cursor:pointer;font-weight:800;font-size:17px;color:var(--ink)}
+.opt:hover,.opt:focus-visible{border-color:var(--blue);outline:none}
+.opt .ic{font-size:30px;flex:none}
+.opt span small{display:block;color:var(--ink2);font-weight:700;font-size:14px}
+.inp{width:100%;min-height:48px;border:3px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff;font-weight:700}
+.inp:focus{border-color:var(--blue);outline:none}
+label.lbl{display:block;margin:14px 0 6px;font-size:15px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:3px dashed #c9c0ad;border-radius:16px;padding:22px;text-align:center;cursor:pointer;background:#fffdf8}
+.drop:hover{border-color:var(--blue)}
+.drop img{max-width:100%;max-height:300px;border-radius:12px;border:2px solid var(--ink)}
+.captcha{display:flex;justify-content:center;margin:16px 0 4px;min-height:78px}
+.err{color:#c62828;font-size:14px;min-height:20px;margin-top:8px}
+.who{display:flex;align-items:center;gap:10px;background:#eef5ff;border:2px solid #cfe2fb;border-radius:14px;padding:10px 12px;margin:10px 0}
+.who b{word-break:break-all}
+.spinner{width:36px;height:36px;border:4px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:sp 0.8s linear infinite;margin:20px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.app{border:2px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+.app img{max-width:100%;max-height:420px;border-radius:10px;border:2px solid var(--ink);display:block;margin:10px 0}
+.app.focus{border-color:var(--blue);box-shadow:0 0 0 3px #cfe2fb}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;background:#f1f1f5;color:var(--ink2)}
+.pill.pending{background:#fff4d6;color:#a65a00}.pill.approved{background:#dcf7e3;color:#1f8a4c}.pill.rejected{background:#ffe1e1;color:#c62828}
+.vrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:2px solid var(--line)}
+.vrow b{flex:1;word-break:break-all}
+a{color:var(--blue-d)}
+footer{text-align:center;color:var(--ink2);font-size:13px;margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+  <header><img class="logo" src="https://pluscore.github.io/Zauld/icon-192.png" alt=""><div><h1>Get Verified <span class="tick">✔</span></h1><small>Zauld Verified rank application</small></div></header>
+
+  <div id="view"><div class="card"><div class="spinner"></div><p class="muted" style="text-align:center">Loading…</p></div></div>
+
+  <footer>Verified players get a blue ✔ next to their name in Zauld and ZauldHub.<br><a href="https://pluscore.github.io/Zauld/">Back to Zauld</a> · <a href="https://pluscore.github.io/Zauld/terms.html">Terms</a> · <a href="https://pluscore.github.io/Zauld/privacy.html">Privacy</a></footer>
+</main>
+
+<script>
+'use strict';
+// ---------- settings ----------
+// reCAPTCHA site key: replace the test key below with your own key from https://www.google.com/recaptcha/admin
+// (choose "reCAPTCHA v2" → "I'm not a robot" checkbox, and add the domain pluscore.github.io).
+// Google's test key always passes and shows a red "for testing only" note.
+const RECAPTCHA_SITE_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
+const CONTACT = 'playverseofficial0@gmail.com';
+const OWNER_UIDS = ['pHuQEA6W2HacsJShVfjlJiXS6dS2'];
+const APP_URL = 'https://pluscore.github.io/Zauld-Verified-Application/';
+const ZAULD_URL = 'https://pluscore.github.io/Zauld/';
+const FB_SDK = 'https://www.gstatic.com/firebasejs/13.4.0/';
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyD1wLiapQxturF7VS_nH4GgwoRguMMIKcU',
+  authDomain: 'reblokweb.firebaseapp.com',
+  projectId: 'reblokweb',
+  storageBucket: 'reblokweb.firebasestorage.app',
+  messagingSenderId: '424513423051',
+  appId: '1:424513423051:web:6a156a1983e8651202bd4e',
+  databaseURL: 'https://reblokweb-default-rtdb.firebaseio.com'
+};
+const REASONS = {
+  creator: 'I made a big game in Zauld, or I\'m popular on ZauldHub',
+  social: 'I\'m a YouTuber or popular on TikTok, Instagram, Facebook or another app'
+};
+const WHY = { impersonation: 'So nobody can pretend to be me' };
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const isOwner = uid => OWNER_UIDS.includes(uid);
+const FB = {};
+const A = { step: 'start', why: '', reason: '', image: '', url: '' }; // the application being filled in
+let me = null, profile = null, existing = null;
+const view = html => { $('#view').innerHTML = html; window.scrollTo(0, 0); };
+const steps = n => `<div class="steps" aria-label="Step ${n} of 6">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
+const safeImg = t => typeof t === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(t) ? t : '';
+const okUrl = u => { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') && u.length <= 300 && x.hostname.includes('.'); } catch (e) { return false; } };
+
+// ---------- reCAPTCHA ----------
+let captchaReady;
+const captchaP = new Promise(r => captchaReady = r);
+window.onCaptchaLoad = () => captchaReady();
+(() => { const s = document.createElement('script'); s.src = 'https://www.google.com/recaptcha/api.js?onload=onCaptchaLoad&render=explicit'; s.async = true; s.defer = true; s.onerror = () => captchaReady('fail'); document.head.appendChild(s); })();
+async function mountCaptcha(el, onDone) {
+  const r = await Promise.race([captchaP, new Promise(res => setTimeout(() => res('fail'), 12000))]);
+  if (r === 'fail' || !window.grecaptcha) { el.innerHTML = '<p class="err">The robot check couldn\'t load. Check your connection and refresh the page.</p>'; return; }
+  el.innerHTML = '';
+  const box = document.createElement('div'); el.appendChild(box);
+  grecaptcha.render(box, { sitekey: RECAPTCHA_SITE_KEY, callback: () => onDone(true), 'expired-callback': () => onDone(false) });
+}
+
+// ---------- screenshot ----------
+async function compressImage(file) {
+  if (!/^image\//.test(file.type)) throw new Error('type');
+  const url = URL.createObjectURL(file), img = new Image();
+  try {
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+    let s = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+    for (let i = 0; i < 8; i++) {
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      const out = c.toDataURL('image/jpeg', Math.max(0.45, 0.85 - i * 0.06));
+      if (out.length < 280000) return out;
+      s *= 0.82;
+    }
+    throw new Error('big');
+  } finally { URL.revokeObjectURL(url); }
+}
+
+// ---------- boot / sign in ----------
+async function boot() {
+  try {
+    const [app, Au, F] = await Promise.all([import(FB_SDK + 'firebase-app.js'), import(FB_SDK + 'firebase-auth.js'), import(FB_SDK + 'firebase-firestore.js')]);
+    const fbApp = app.initializeApp(FIREBASE_CONFIG);
+    Object.assign(FB, { A: Au, F, auth: Au.getAuth(fbApp), db: F.getFirestore(fbApp) });
+    try { await Au.getRedirectResult(FB.auth); } catch (e) { }
+    Au.onAuthStateChanged(FB.auth, onAuth);
+  } catch (e) {
+    view(`<div class="card"><h2>Can't connect</h2><p class="muted">This page needs the internet. Check your connection and refresh.</p><div class="actions"><button class="btn" onclick="location.reload()">Refresh</button></div></div>`);
+  }
+}
+async function onAuth(u) {
+  me = u; profile = null; existing = null;
+  if (!u || u.isAnonymous) return signInView();
+  view('<div class="card"><div class="spinner"></div></div>');
+  try {
+    const { doc, getDoc } = FB.F;
+    const [p, a] = await Promise.all([getDoc(doc(FB.db, 'profiles', u.uid)), getDoc(doc(FB.db, 'verifyApps', u.uid)).catch(() => null)]);
+    profile = p.exists() ? p.data() : null;
+    existing = a && a.exists() ? a.data() : null;
+  } catch (e) { console.warn(e); }
+  if (isOwner(u.uid)) return reviewView();
+  route();
+}
+function signInView() {
+  view(`<div class="card"><h2>Sign in first</h2><p class="muted">Sign in with the same account you use in Zauld. Your Verified ✔ goes on that account.</p>
+    <div class="actions"><button class="btn block" id="gIn">Continue with Google</button></div>
+    <p class="muted small" style="text-align:center;margin-top:14px">or with email</p>
+    <label class="lbl" for="em">Email</label><input class="inp" id="em" type="email" autocomplete="email">
+    <label class="lbl" for="pw">Password</label><input class="inp" id="pw" type="password" autocomplete="current-password">
+    <p class="err" id="inErr"></p>
+    <div class="actions"><button class="btn ghost block" id="eIn">Sign in with email</button></div>
+    <p class="muted small" style="margin-top:12px">No Zauld account yet? <a href="${ZAULD_URL}">Make one in Zauld</a> first, then come back.</p></div>`);
+  const err = t => $('#inErr').textContent = t;
+  $('#gIn').onclick = async () => {
+    const p = new FB.A.GoogleAuthProvider();
+    try { await FB.A.signInWithPopup(FB.auth, p); }
+    catch (e) { if (['auth/popup-blocked', 'auth/operation-not-supported-in-environment'].includes(e.code)) return FB.A.signInWithRedirect(FB.auth, p); if (e.code !== 'auth/popup-closed-by-user') err("Couldn't sign in. Try again."); }
+  };
+  $('#eIn').onclick = async () => {
+    const em = $('#em').value.trim(), pw = $('#pw').value;
+    if (!em || !pw) return err('Enter your email and password.');
+    try { await FB.A.signInWithEmailAndPassword(FB.auth, em, pw); } catch (e) { err('Wrong email or password.'); }
+  };
+}
+const whoHTML = () => `<div class="who"><span class="tick" style="width:22px;height:22px;font-size:13px;background:#9aa0b8">@</span><div class="small">Applying as <b>@${esc(profile.username)}</b><br><span class="muted">${esc(me.email)}</span> · <a href="#" id="swap">not you?</a></div></div>`;
+const wireSwap = () => { const s = $('#swap'); if (s) s.onclick = e => { e.preventDefault(); FB.A.signOut(FB.auth); }; };
+
+// ---------- the application ----------
+function route() {
+  if (!profile || !profile.username) return view(`<div class="card"><h2>Finish your Zauld account</h2><p class="muted">This account doesn't have a Zauld username yet. Open Zauld, sign in with <b>${esc(me.email || 'this account')}</b> and pick a username, then come back here.</p><div class="actions"><a class="btn" href="${ZAULD_URL}">Open Zauld</a><button class="btn ghost" id="out">Use another account</button></div></div>`), $('#out').onclick = () => FB.A.signOut(FB.auth);
+  if (!me.email) return view(`<div class="card"><h2>Email needed</h2><p class="muted">To apply, you need to email us from the email you sign in to Zauld with, but this account doesn't have one. Sign in with a Google or email account instead.</p><div class="actions"><button class="btn ghost" id="out">Use another account</button></div></div>`), $('#out').onclick = () => FB.A.signOut(FB.auth);
+  if (existing && existing.status === 'approved') return view(`<div class="card"><h2>You're Verified <span class="tick">✔</span></h2><p>@${esc(profile.username)} has the Verified rank. The blue ✔ shows next to your name in Zauld and ZauldHub.</p><div class="actions"><a class="btn" href="${ZAULD_URL}">Back to Zauld</a></div></div>`);
+  if (existing && existing.status === 'pending' && A.step !== 'email') return view(`<div class="card">${whoHTML()}<h2>Your application is waiting</h2><p class="muted">We got your application on ${esc(new Date(existing.at || Date.now()).toLocaleDateString())}. If you haven't emailed us yet, do it now so we can check it's really you.</p><div class="actions"><button class="btn" id="toEmail">Email us now</button></div></div>`), wireSwap(), $('#toEmail').onclick = () => { Object.assign(A, { reason: existing.reason, url: existing.url || '' }); go('email'); };
+  if (existing && existing.status === 'rejected' && A.step === 'start') A.note = 'Your last application wasn\'t approved. You can apply again with better proof.';
+  render();
+}
+const go = s => { A.step = s; render(); };
+function render() {
+  const s = A.step;
+  if (s === 'start') {
+    view(`<div class="card">${steps(1)}${whoHTML()}<h2>First, show you're not a robot</h2>${A.note ? `<p class="small" style="color:#a65a00">${esc(A.note)}</p>` : ''}<p class="muted">This keeps spam bots from sending fake applications.</p><div class="captcha" id="cap"></div><div class="actions"><button class="btn block" id="next" disabled>Continue</button></div></div>`);
+    wireSwap();
+    mountCaptcha($('#cap'), ok => $('#next').disabled = !ok);
+    $('#next').onclick = () => go('why');
+  } else if (s === 'why') {
+    view(`<div class="card">${steps(2)}<h2>Why do you need the Verified rank?</h2>
+      <button class="opt" data-why="impersonation"><span class="ic">🛡️</span><span>${WHY.impersonation}<small>Stop other players from copying my name or pretending to be me</small></span></button>
+      <div class="actions"><button class="btn ghost" id="back">Back</button></div></div>`);
+    $('[data-why]').onclick = e => { A.why = e.currentTarget.dataset.why; go('reason'); };
+    $('#back').onclick = () => go('start');
+  } else if (s === 'reason') {
+    view(`<div class="card">${steps(3)}<h2>Why do you deserve the Verified rank?</h2>
+      <button class="opt" data-r="creator"><span class="ic">🎮</span><span>I own a big game in Zauld, or I'm popular on ZauldHub</span></button>
+      <button class="opt" data-r="social"><span class="ic">📺</span><span>I'm a YouTuber, or popular on TikTok, Instagram, Facebook, etc.</span></button>
+      <div class="actions"><button class="btn ghost" id="back">Back</button></div></div>`);
+    document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { A.reason = b.dataset.r; go('proof'); });
+    $('#back').onclick = () => go('why');
+  } else if (s === 'proof') {
+    const social = A.reason === 'social';
+    view(`<div class="card">${steps(4)}<h2>Give us proof</h2>
+      <p class="muted">${social ? 'Add a screenshot of your channel or profile (showing your followers or subscribers), and its link.' : 'Add a screenshot that shows your big Zauld game (with its plays) or your ZauldHub profile (with your followers and likes).'}</p>
+      <input type="file" id="file" accept="image/*" class="hidden">
+      <div class="drop" id="drop" role="button" tabindex="0">${A.image ? `<img src="${A.image}" alt="Your screenshot"><span class="small muted">Tap to change it</span>` : '<span style="font-size:34px">🖼️</span><b>Add your screenshot</b><span class="small muted">PNG or JPG</span>'}</div>
+      ${social ? `<label class="lbl" for="url">Your channel or profile link</label><input class="inp" id="url" type="url" inputmode="url" placeholder="https://www.youtube.com/@yourchannel" value="${esc(A.url)}" maxlength="300">` : ''}
+      <p class="err" id="err"></p>
+      <div class="actions"><button class="btn ghost" id="back">Back</button><button class="btn" id="next" style="flex:1">${social ? 'Submit' : 'Continue'}</button></div></div>`);
+    const pick = () => $('#file').click();
+    $('#drop').onclick = pick; $('#drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
+    $('#file').onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      $('#err').textContent = 'Adding your screenshot…';
+      try { A.image = await compressImage(f); if ($('#url')) A.url = $('#url').value.trim(); render(); }
+      catch (er) { $('#err').textContent = er.message === 'type' ? 'That file isn\'t a picture.' : 'That picture is too big. Try a smaller screenshot.'; }
+    };
+    $('#back').onclick = () => { if ($('#url')) A.url = $('#url').value.trim(); go('reason'); };
+    $('#next').onclick = () => {
+      if (social) A.url = $('#url').value.trim();
+      if (!A.image) return $('#err').textContent = 'Add a screenshot first.';
+      if (social && !okUrl(A.url)) return $('#err').textContent = 'Enter the full link to your channel or profile, starting with https://';
+      go('check');
+    };
+  } else if (s === 'check') {
+    view(`<div class="card">${steps(5)}<h2>One more robot check</h2><p class="muted">Then we'll save your application.</p><div class="captcha" id="cap"></div><p class="err" id="err"></p><div class="actions"><button class="btn ghost" id="back">Back</button><button class="btn" id="next" style="flex:1" disabled>Submit application</button></div></div>`);
+    mountCaptcha($('#cap'), ok => $('#next').disabled = !ok);
+    $('#back').onclick = () => go('proof');
+    $('#next').onclick = submit;
+  } else if (s === 'email') {
+    const subject = `Zauld Verified application: @${profile.username}`;
+    const body = emailBody();
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&authuser=${encodeURIComponent(me.email)}&to=${encodeURIComponent(CONTACT)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailto = `mailto:${CONTACT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    view(`<div class="card">${steps(6)}<h2>Last step: email us</h2>
+      <p>Your application is saved. Now send us an email so we know it's really you.</p>
+      <div class="who"><span class="tick" style="width:22px;height:22px;font-size:13px;background:var(--coral)">!</span><div class="small">Send it from <b>${esc(me.email)}</b>, the email you sign in to Zauld with. Emails from other addresses can't be accepted.</div></div>
+      <p class="muted small">The email is already written for you. It includes your username, your answers${A.reason === 'social' ? ', your channel link' : ''} and a link to your screenshot. Just press Send.</p>
+      <div class="actions"><a class="btn block" id="gm" href="${esc(gmail)}" target="_blank" rel="noopener">Open Gmail and send</a></div>
+      <div class="actions" style="margin-top:10px"><a class="btn ghost block" href="${esc(mailto)}">Use another email app</a></div>
+      <p class="muted small" style="margin-top:16px">We'll review it and email you back. Approved players get the blue ✔ next to their name in Zauld and ZauldHub.</p></div>`);
+    $('#gm').onclick = () => setTimeout(() => { const n = document.createElement('p'); n.className = 'small'; n.style.marginTop = '12px'; n.innerHTML = '✅ Sent it? You\'re all done. You can close this page.'; $('#gm').parentElement.after(n); $('#gm').onclick = null; }, 400);
+  }
+}
+function emailBody() {
+  return [
+    'Hi PlayVerse,', '',
+    'I\'d like the Verified rank in Zauld.', '',
+    `Username: @${profile.username}`,
+    `Display name: ${profile.displayName || profile.username}`,
+    `Account ID: ${me.uid}`,
+    `Zauld sign-in email: ${me.email}`, '',
+    `Why I need it: ${WHY[A.why || 'impersonation']}`,
+    `Why I deserve it: ${REASONS[A.reason] || ''}`,
+    ...(A.reason === 'social' ? [`My channel / profile: ${A.url}`] : []), '',
+    `Screenshot proof: ${APP_URL}#review/${me.uid}`,
+    '(The screenshot was uploaded with my application. Only the Zauld owner can open this link.)', '',
+    'Thanks!'
+  ].join('\n');
+}
+async function submit() {
+  const b = $('#next'); b.disabled = true; $('#err').textContent = 'Saving…';
+  try {
+    const { doc, setDoc, deleteDoc } = FB.F, ref = doc(FB.db, 'verifyApps', me.uid);
+    if (existing && existing.status === 'rejected') await deleteDoc(ref);
+    const d = { uid: me.uid, username: profile.username, name: String(profile.displayName || profile.username).slice(0, 20), email: me.email, why: A.why || 'impersonation', reason: A.reason, url: A.reason === 'social' ? A.url : '', image: A.image, at: Date.now(), status: 'pending' };
+    await setDoc(ref, d);
+    existing = d;
+    go('email');
+  } catch (e) {
+    console.warn(e);
+    $('#err').textContent = e && e.code === 'permission-denied' ? 'You already have an application waiting. Refresh the page.' : 'Couldn\'t save your application. Check your connection and try again.';
+    b.disabled = false;
+  }
+}
+
+// ---------- owner: review applications ----------
+async function reviewView() {
+  view('<div class="card"><div class="spinner"></div></div>');
+  const { collection, getDocs, getDoc, doc, query, limit } = FB.F;
+  let apps = [], vlist = [];
+  try {
+    const [a, v] = await Promise.all([getDocs(query(collection(FB.db, 'verifyApps'), limit(300))), getDoc(doc(FB.db, 'config', 'verified'))]);
+    apps = a.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((x, y) => (x.status === 'pending' ? 0 : 1) - (y.status === 'pending' ? 0 : 1) || (y.at || 0) - (x.at || 0));
+    vlist = v.exists() && Array.isArray(v.data().uids) ? v.data().uids : [];
+  } catch (e) { console.warn(e); }
+  const focus = (location.hash.match(/^#review\/([\w-]+)/) || [])[1];
+  const pending = apps.filter(a => a.status === 'pending').length;
+  const names = {}; apps.forEach(a => names[a.uid] = a.username);
+  view(`<div class="card"><h2>Review applications ♛</h2><p class="muted">You're the owner, so you see every application. ${pending} waiting.</p>
+      <p class="small muted">Before approving, check the email really came from the sign-in email shown on the application.</p>
+      ${apps.length ? apps.map(a => `<div class="app${a.id === focus ? ' focus' : ''}" id="app-${esc(a.id)}">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>@${esc(a.username)}</b><span class="pill ${esc(a.status)}">${esc(a.status)}</span></div>
+        <p class="small muted">${esc(a.name)} · ${esc(a.email)} · ${esc(new Date(a.at || 0).toLocaleString())}</p>
+        <p class="small"><b>Why:</b> ${esc(WHY[a.why] || a.why)}<br><b>Deserves it because:</b> ${esc(REASONS[a.reason] || a.reason)}${a.url ? `<br><b>Link:</b> <a href="${esc(okUrl(a.url) ? a.url : '#')}" target="_blank" rel="noopener nofollow">${esc(a.url)}</a>` : ''}</p>
+        ${safeImg(a.image) ? `<a href="${safeImg(a.image)}" target="_blank" rel="noopener"><img src="${safeImg(a.image)}" alt="Screenshot from @${esc(a.username)}"></a>` : '<p class="muted small">No screenshot.</p>'}
+        <div class="actions" style="margin-top:8px">${a.status !== 'approved' ? `<button class="btn green small" data-ok="${esc(a.id)}">Approve ✔</button>` : ''}${a.status !== 'rejected' ? `<button class="btn red small" data-no="${esc(a.id)}">Reject</button>` : ''}<button class="btn ghost small" data-del="${esc(a.id)}">Delete</button></div>
+      </div>`).join('') : '<p class="muted">No applications yet.</p>'}
+    </div>
+    <div class="card"><h2>Verified players <span class="tick">✔</span></h2>
+      ${vlist.length ? vlist.map(u => `<div class="vrow"><b>${names[u] ? '@' + esc(names[u]) : esc(u)}</b><button class="btn ghost small" data-rm="${esc(u)}">Remove ✔</button></div>`).join('') : '<p class="muted">Nobody yet.</p>'}
+      <label class="lbl" for="addU">Verify a player by username (without applying)</label>
+      <div style="display:flex;gap:8px"><input class="inp" id="addU" placeholder="username" autocomplete="off"><button class="btn small" id="addGo">Verify</button></div><p class="err" id="addErr"></p>
+    </div>
+    <div class="actions"><button class="btn ghost" id="out">Sign out</button><button class="btn ghost" id="test">Try the application form</button></div>`);
+  if (focus) { const el = document.getElementById('app-' + focus); if (el) el.scrollIntoView({ block: 'center' }); }
+  const { updateDoc, setDoc, deleteDoc, arrayUnion, arrayRemove } = FB.F;
+  const vref = doc(FB.db, 'config', 'verified');
+  const setV = (uid, on) => setDoc(vref, { uids: on ? arrayUnion(uid) : arrayRemove(uid) }, { merge: true });
+  const act = async (fn, btn) => { btn.disabled = true; try { await fn(); reviewView(); } catch (e) { console.warn(e); alert('That didn\'t work: ' + (e.code || e.message)); btn.disabled = false; } };
+  document.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => act(async () => { await setV(b.dataset.ok, true); await updateDoc(doc(FB.db, 'verifyApps', b.dataset.ok), { status: 'approved', reviewedAt: Date.now() }); }, b));
+  document.querySelectorAll('[data-no]').forEach(b => b.onclick = () => act(async () => { await setV(b.dataset.no, false); await updateDoc(doc(FB.db, 'verifyApps', b.dataset.no), { status: 'rejected', reviewedAt: Date.now() }); }, b));
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('Delete this application? (It does not remove their ✔.)')) act(() => deleteDoc(doc(FB.db, 'verifyApps', b.dataset.del)), b); });
+  document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => act(() => setV(b.dataset.rm, false), b));
+  $('#addGo').onclick = () => {
+    const n = $('#addU').value.trim().toLowerCase().replace(/^@/, '');
+    if (!/^[a-z0-9_]{3,16}$/.test(n)) return $('#addErr').textContent = 'Enter a valid username.';
+    act(async () => { const s = await getDoc(doc(FB.db, 'usernames', n)); if (!s.exists()) throw new Error('No player called @' + n); await setV(s.data().uid, true); }, $('#addGo'));
+  };
+  $('#out').onclick = () => FB.A.signOut(FB.auth);
+  $('#test').onclick = () => { A.step = 'start'; route(); };
+}
+window.addEventListener('hashchange', () => { if (me && isOwner(me.uid)) reviewView(); });
+boot();
+</script>
+</body>
+</html>
